@@ -1,10 +1,31 @@
 fileFormatVersion: 2
-guid: 64d02c59cb99c9c4c8117c781b0a06e0
+guid: d7632ea87fad2e74c913d46c5a4e66f8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4719582235430759037
-    second: fill_0
+      213: 537122145506165615
+    second: civilian_0
+  - first:
+      213: 8861673917287638994
+    second: civilian_1
+  - first:
+      213: 6849394084406007650
+    second: civilian_2
+  - first:
+      213: -7777107003022945396
+    second: civilian_3
+  - first:
+      213: 3203635860657014018
+    second: civilian_4
+  - first:
+      213: -1086994709037780799
+    second: civilian_5
+  - first:
+      213: -400293970586527198
+    second: civilian_6
+  - first:
+      213: -2975173988611506595
+    second: civilian_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +134,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fill_0
+      name: civilian_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 799
-        height: 125
+        x: 328
+        y: 531
+        width: 299
+        height: 231
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7a2817a9035f7140800000000000000
-      internalID: 4719582235430759037
+      spriteID: f6304ebdebd347700800000000000000
+      internalID: 537122145506165615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: civilian_4
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 443
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2050a2877d9957c20800000000000000
+      internalID: 3203635860657014018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: civilian_5
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 279
+        width: 206
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0f21f32183ae0f0800000000000000
+      internalID: -1086994709037780799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: civilian_6
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 460
+        width: 51
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a957d21ced17af0800000000000000
+      internalID: -400293970586527198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: civilian_7
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 175
+        width: 207
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e34df350f06b6d0800000000000000
+      internalID: -2975173988611506595
       vertices: []
       indices: 
       edges: []
@@ -138,7 +247,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0c1e6e566710e8e4c8c187649b2e02c2
     internalID: 0
     vertices: []
     indices: 
@@ -147,7 +256,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      civilian_8: -1330810650
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
