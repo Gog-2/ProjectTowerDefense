@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     [Header("Wheat (1)")] 
     [SerializeField] private int _farmer = 1;
     [SerializeField] private int _farmerPrice = 5;
+    [SerializeField] private GameObject _FarmerPrefab;
+    [SerializeField] private GameObject _FarmerPos;
+    private Vector2 Zero = Vector2.zero;
     private int _queueFarm = 0;
     [SerializeField] private int _farmerBuyColdown = 5;
     [SerializeField] private int _farmColdown = 5;
@@ -104,6 +107,7 @@ public class GameManager : MonoBehaviour
             if (_timerColdownFarm >= _farmerBuyColdown)
             {
                 _farmer++;
+                Instantiate(_FarmerPrefab,_FarmerPos.transform);
                 _queueFarm--;
                 _timerColdownFarm = 0f;
             }
