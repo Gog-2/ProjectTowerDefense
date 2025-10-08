@@ -297,7 +297,14 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Defender_0: 4558027599311264431
+      Defender_1: -7666194407678148045
+      Defender_2: 7462808691341299804
+      Defender_3: 5878425461925836494
+      Defender_4: -197120309740259768
+      Defender_5: -4302306475790900782
+      Defender_6: 6680930990343669720
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
