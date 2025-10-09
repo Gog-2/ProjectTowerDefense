@@ -1,20 +1,22 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
-    private int _wheat = 0;
+    [Header("Value")]
+    [SerializeField]private int _wheat = 0;
     [Header("Wave")]
     [SerializeField] private int _wave = 0;
     [Header("Wheat (1)")] 
     [SerializeField] private int _farmer = 1;
     [SerializeField] private int _farmerPrice = 5;
-    [SerializeField] private GameObject _FarmerPrefab;
-    [SerializeField] private GameObject _FarmerPos;
-    private Vector2 Zero = Vector2.zero;
+    [SerializeField] private Object _farmerPrefab;
+    [SerializeField] private Quaternion _rotation;
+    [SerializeField] private GameObject _farmerPos;
+    [SerializeField] private GameObject _farmerPos2;
     private int _queueFarm = 0;
     [SerializeField] private int _farmerBuyColdown = 5;
     [SerializeField] private int _farmColdown = 5;
@@ -30,8 +32,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int _knightbuyColdown = 5;
     [Header("Knight UI")]
     [SerializeField] private Image _knightFilldBuy;
+    
+    
     private float _timerGame = 0f, _timerFarmAndPaid = 0f, _timerColdownFarm = 0f, _timerColdownKnight = 0f;
 
+    void Start()
+    { 
+    }
     public void Update()
     {
         _Wheat.text = _wheat.ToString();
@@ -39,7 +46,7 @@ public class GameManager : MonoBehaviour
         _timerFarmAndPaid  += Time.deltaTime;
         Farm();
         Coldown();
-
+    
     }
 
     private void Farm()
@@ -107,7 +114,8 @@ public class GameManager : MonoBehaviour
             if (_timerColdownFarm >= _farmerBuyColdown)
             {
                 _farmer++;
-                Instantiate(_FarmerPrefab,_FarmerPos.transform);
+                Vector2 rnd = new Vector2(Random.Range(_farmerPos.transform.position.x, _farmerPos2.transform.position.x), Random.Range(_farmerPos.transform.position.y, _farmerPos2.transform.position.y));
+                Instantiate(_farmerPrefab,rnd ,_rotation,_farmerPos.transform);
                 _queueFarm--;
                 _timerColdownFarm = 0f;
             }
