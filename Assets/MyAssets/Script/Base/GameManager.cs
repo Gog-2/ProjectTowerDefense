@@ -1,30 +1,32 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.Serialization;
+using System.Collections.Generic;
+using System;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("Wheat (1)")]
     private int _wheat = 0;
-    [Header("Wave")]
-    [SerializeField] private int _wave = 0;
-    [Header("Wheat (1)")] 
-    [SerializeField] private int _farmer = 1;
+    private List<GameObject> _listFarmers = new List<GameObject>();
+    [SerializeField] private int _farmer = 0;
     [SerializeField] private int _farmerPrice = 5;
-    [SerializeField] private GameObject _FarmerPrefab;
-    [SerializeField] private GameObject _FarmerPos;
-    private Vector2 Zero = Vector2.zero;
+    [SerializeField] private GameObject _farmerPrefab;
+    [SerializeField] private Transform _farmerPos;
+    [SerializeField] private Transform _farmerPosMax;
     private int _queueFarm = 0;
     [SerializeField] private int _farmerBuyColdown = 5;
     [SerializeField] private int _farmColdown = 5;
-    [Header("Wheat UI")] 
+    [Header("Wheat UI")]
     [SerializeField] private Image _farmColdownFilld;
     [SerializeField] private Image _farmColdownFilldPlant;
-    [SerializeField] private TMP_Text _Wheat;
-    [SerializeField] private Image _FarmerbuyFilld;
+    [SerializeField] private TMP_Text _wheatText;
+    [SerializeField] private TMP_Text _earnHowMuch;
+    [SerializeField] private Image _farmerbuyFilld;
     [Header("Knight (2)")]
     [SerializeField] private int _knight = 0;
+    [SerializeField] private GameObject _knightPrefab;
+    [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
     private int _queueKnight = 0;
     [SerializeField] private int _knightbuyColdown = 5;
@@ -32,11 +34,20 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Image _knightFilldBuy;
     private float _timerGame = 0f, _timerFarmAndPaid = 0f, _timerColdownFarm = 0f, _timerColdownKnight = 0f;
 
+    void Start()
+    {
+        for (int i = 0; i <= StatsAtackers.Instance.BaseFarmer; i++)
+         {   
+        CreateNewObject(1);
+        }
+        _wheat = StatsAtackers.Instance.StartMoney;
+        UpdateCoefficient();    
+    }
+
     public void Update()
     {
-        _Wheat.text = _wheat.ToString();
         _timerGame += Time.deltaTime;
-        _timerFarmAndPaid  += Time.deltaTime;
+        _timerFarmAndPaid += Time.deltaTime;
         Farm();
         Coldown();
 
@@ -48,8 +59,9 @@ public class GameManager : MonoBehaviour
         _farmColdownFilldPlant.fillAmount = _timerFarmAndPaid / _farmColdown;
         if (_timerFarmAndPaid >= _farmColdown)
         {
-            _wheat += _farmer;
+            _wheat += Convert.ToInt32(_farmer * StatsAtackers.Instance.Multiplier);
             _wheat -= _knight;
+            _wheatText.text = $"{_wheat}";
             if (_wheat <= 0 || _wheat == _knight)
             {
                 if (_knight == 1)
@@ -59,7 +71,7 @@ public class GameManager : MonoBehaviour
 
             }
             _timerFarmAndPaid = 0f;
-        } 
+        }
     }
     public void Buy(int TypeBuy)
     {
@@ -72,7 +84,7 @@ public class GameManager : MonoBehaviour
                     _timerColdownFarm = 0f;
                     _wheat -= _farmerPrice;
                     _queueFarm++;
-                } 
+                }
                 return;
             case 2:
                 if (_knightPrice <= _wheat)
@@ -81,7 +93,7 @@ public class GameManager : MonoBehaviour
                     _timerColdownKnight = 0f;
                     _wheat -= _knightPrice;
                     _queueKnight++;
-                } 
+                }
                 return;
         }
     }
@@ -94,7 +106,8 @@ public class GameManager : MonoBehaviour
             _knightFilldBuy.fillAmount = _timerColdownKnight / _knightbuyColdown;
             if (_timerColdownKnight >= _knightbuyColdown)
             {
-                _knight++;
+                UpdateCoefficient();
+                CreateNewObject(2);
                 _queueKnight--;
                 _timerColdownKnight = 0f;
             }
@@ -103,14 +116,58 @@ public class GameManager : MonoBehaviour
         if (_queueFarm >= 1)
         {
             _timerColdownFarm += Time.deltaTime;
-            _FarmerbuyFilld.fillAmount = _timerColdownFarm / _farmerBuyColdown;
+            _farmerbuyFilld.fillAmount = _timerColdownFarm / _farmerBuyColdown;
             if (_timerColdownFarm >= _farmerBuyColdown)
             {
-                _farmer++;
-                Instantiate(_FarmerPrefab,_FarmerPos.transform);
+                UpdateCoefficient();
+                CreateNewObject(1);
                 _queueFarm--;
                 _timerColdownFarm = 0f;
             }
         }
+    }
+    public void CreateNewObject(int index)
+    {
+        Vector2 random = new Vector2(UnityEngine.Random.Range(_farmerPos.transform.position.x, _farmerPosMax.transform.position.x), UnityEngine.Random.Range(_farmerPos.transform.position.y, _farmerPosMax.transform.position.y));
+        switch (index)
+        {
+            case 1:
+                GameObject newObject = Instantiate(_farmerPrefab, random, Quaternion.identity, _farmerPos);
+                _farmer++;
+                AddNewObject(newObject);
+                break;
+            case 2:
+                _knight++;
+                Instantiate(_knightPrefab, _knightPos);
+                break;
+        }
+    }
+    private void AddNewObject(GameObject newObj)
+    {
+
+        _listFarmers.Add(newObj);
+    }
+    public void KillFarmers(int Damage)
+    {
+        if (_farmer <= Damage)
+        {
+            Debug.Log("GameOver");
+        }
+        else
+        {
+            for (int i = 0; i < Damage; i++)
+            {
+                Destroy(_listFarmers[0]);
+                _listFarmers.RemoveAt(0);
+            }
+        }
+    }
+    public void UpdateCoefficient()
+    {
+        _earnHowMuch.text = $"{_farmer * StatsAtackers.Instance.Multiplier - _knight} (x{StatsAtackers.Instance.Multiplier})";
+                if (_farmer - _knight < 0)
+                    _earnHowMuch.color = Color.red;
+                else
+                    _earnHowMuch.color = Color.green;
     }
 }
