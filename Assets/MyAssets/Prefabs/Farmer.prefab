@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 4120786492023984266}
   - component: {fileID: 371638372047197515}
   - component: {fileID: 1794081684505107807}
+  - component: {fileID: 4232515304149527477}
   m_Layer: 5
   m_Name: Farmer
   m_TagString: Untagged
@@ -113,10 +114,10 @@ RectTransform:
   - {fileID: 6034273551405928474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.217}
-  m_AnchorMin: {x: 0.39980733, y: 0.20263515}
-  m_AnchorMax: {x: 0.5988472, y: 0.79034805}
-  m_AnchoredPosition: {x: 0.5, y: 1.5}
-  m_SizeDelta: {x: 1.5092163, y: -3.3694}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -39.34442, y: 60.875366}
+  m_SizeDelta: {x: 174.5092, y: 233.6306}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4120786492023984266
 CanvasRenderer:
@@ -178,6 +179,42 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &4232515304149527477
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265359177839295969}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.24393101, y: -64.49509}
+  m_Radius: 45.983032
 --- !u!1 &1837746807221505997
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,7 +250,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.224, y: 0}
   m_AnchorMax: {x: 0.7792697, y: 0.44000003}
-  m_AnchoredPosition: {x: -0.45002747, y: 0.6000061}
+  m_AnchoredPosition: {x: -0.45002747, y: 0.5999985}
   m_SizeDelta: {x: -0.43991852, y: -0.7000122}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4111188177695902358
@@ -385,7 +422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.023000002, y: 0.40256056}
   m_AnchorMax: {x: 0.1781911, y: 0.53859866}
-  m_AnchoredPosition: {x: -0.29631042, y: 0.715065}
+  m_AnchoredPosition: {x: -0.29629517, y: 0.715065}
   m_SizeDelta: {x: 2.1179962, y: -0.45550537}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2795401996487519008
