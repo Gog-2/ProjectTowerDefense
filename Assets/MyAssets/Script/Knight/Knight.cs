@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 
-public class HealthKnight : MonoBehaviour
+public class Knight : MonoBehaviour
 {
     private StatsAtackers _stastAttackes;
     public int Health = 1;

@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
         CreateNewObject(1);
         }
         _wheat = StatsAtackers.Instance.StartMoney;
+        _wheatText.text = $"{_wheat}";
         UpdateCoefficient();    
     }
 

@@ -25,7 +25,7 @@ public class HealthEnemy : MonoBehaviour
     {
         if (other.CompareTag("Knight"))
         {
-            HealthKnight HpKnight = other.GetComponent<HealthKnight>();
+            Knight HpKnight = other.GetComponent<Knight>();
             HealthEnemyint -= HpKnight.TakeDamage(HealthEnemyint);
             _healthText.text = Convert.ToString(HealthEnemyint);
             _fillHp.fillAmount = HealthVisualGot / HealthEnemyint;
