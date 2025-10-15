@@ -8,21 +8,18 @@ public class TargetSet : MonoBehaviour
     [SerializeField] private List<Transform> _listKnight = new List<Transform>();
     [SerializeField] private List<Transform> _listEnemy = new List<Transform>();
 
-    private void Start()
+    private void Update()
     {
-        InvokeRepeating("CheckPos", 0f, 1f);
-    }
-
-    private void CheckPos()
-    {
+        // Очищаем и заново заполняем списки, чтобы учитывать новых/уничтоженных персонажей
+        _listEnemy.Clear();
         GameObject[] enemyObjects = GameObject.FindGameObjectsWithTag("Ennemy");
-        
         foreach (GameObject enemy in enemyObjects)
         {
             _listEnemy.Add(enemy.transform);
         }
-        GameObject[] knightObjects = GameObject.FindGameObjectsWithTag("Knight");
         
+        _listKnight.Clear();
+        GameObject[] knightObjects = GameObject.FindGameObjectsWithTag("Knight");
         foreach (GameObject knight in knightObjects)
         {
             _listKnight.Add(knight.transform);
@@ -37,7 +34,7 @@ public class TargetSet : MonoBehaviour
         foreach (Transform transform1 in _listEnemy)
         {
             float distance = Vector3.Distance(Knight.position, transform1.position);
-            if (distance <= minDistance)
+            if (distance < minDistance)
             {
                 min = transform1;
             }
@@ -52,7 +49,7 @@ public class TargetSet : MonoBehaviour
         foreach (Transform transform1 in _listKnight)
         {
             float distance = Vector3.Distance(Enemy.position, transform1.position);
-            if (distance <= minDistance)
+            if (distance < minDistance)
             {
                 min = transform1;
             }

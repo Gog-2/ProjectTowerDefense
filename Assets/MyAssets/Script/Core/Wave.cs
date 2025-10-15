@@ -7,7 +7,7 @@ public class Wave : MonoBehaviour
 {
     [Header("Prefab")]
     private List<GameObject> _enemyList = new List<GameObject>();
-    [SerializeField] private HealthEnemy _prefabEnemy;
+    [SerializeField] private Enemy _prefabEnemy;
     [Header("Wave info")]
     [SerializeField] private int _wave = 0;
     public int TimerToBeginWaveSecond = 120;
@@ -27,7 +27,7 @@ public class Wave : MonoBehaviour
     {
         _timerStartWave = TimerToBeginWaveSecond;
     }
-    void Update()
+    void Update() 
     {
         if (_timerStartWave > 0)
         {
@@ -60,8 +60,22 @@ public class Wave : MonoBehaviour
     }
     private void SpawnEnemy()
     {
-        HealthEnemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
+        Enemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
         newObject.Init(_stats.HealthEnemy);
+        newObject.EnemyDied += OnEnemyDeathHandler;
+        AddInList(newObject.gameObject);
+    }
+    private void OnEnemyDeathHandler(GameObject enemy)
+    {
+        if (enemy != null)
+        {
+            Enemy enemyComponent = enemy.GetComponent<Enemy>();
+            if (enemyComponent != null)
+            {
+                enemyComponent.EnemyDied -= OnEnemyDeathHandler;
+            }
+        }
+        KillEnemy(enemy); 
     }
     public void AddInList(GameObject other)
     {

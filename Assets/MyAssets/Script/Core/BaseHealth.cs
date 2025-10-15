@@ -7,7 +7,7 @@ public class BaseHealth : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            DamageHolder damage = other.GetComponent<DamageHolder>();
+            Enemy damage = other.GetComponent<Enemy>();
             _gameManager.KillFarmers(damage.Damage);
             Destroy(other.gameObject);
         } 

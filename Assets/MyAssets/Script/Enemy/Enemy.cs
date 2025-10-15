@@ -3,23 +3,20 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 
-public class HealthEnemy : MonoBehaviour
+public class Enemy : MonoBehaviour
 {
-    private Wave _wave;
+    public delegate void OnEnemyDied(GameObject deadEnemy);
+    public event OnEnemyDied EnemyDied; 
     [SerializeField] private TMP_Text _healthText;
     [SerializeField] private Image _fillHp;
     public int HealthEnemyint = 1;
     public int HealthVisualGot = 1;
-     void Awake()
-    {
-        _wave = FindObjectOfType<Wave>();
-    }
+    public int Damage = 3;
     public void Init(int Health)
     {
         _healthText.text = Convert.ToString(HealthEnemyint);
         HealthEnemyint = Health;
         HealthVisualGot = Health;
-        _wave.AddInList(this.gameObject);
     }
     void OnTriggerEnter(Collider other)
     {
@@ -31,7 +28,7 @@ public class HealthEnemy : MonoBehaviour
             _fillHp.fillAmount = HealthVisualGot / HealthEnemyint;
             if (HealthEnemyint <= 0)
             {
-                _wave.KillEnemy(this.gameObject);
+                EnemyDied(this.gameObject); 
             }
         }
     }
