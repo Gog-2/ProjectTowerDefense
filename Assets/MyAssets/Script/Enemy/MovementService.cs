@@ -2,25 +2,39 @@ using UnityEngine;
 
 public class MovementService
 {
-   public TargetSet TargetSet;
-   private Transform _target;
-   private Transform _units;
+   private TargetSet _targetSet = new();
+   private Transform _targetTransform;
+   private Transform _unitsTransform;
    private float _speed;
-
+   
    public void TakeStats(Transform units, float speed)
    {
-    _units = units;
-    _speed = speed;
+       _unitsTransform = units;
+       _speed = speed;
    }
-
-   public void SetTarget(Transform target)
+   public Transform SetTarget(int type)
    {
-       _target = target;
+       if (_unitsTransform == null) return _unitsTransform; 
+       switch (type)
+       {
+           case 2:
+               _targetTransform = _targetSet.GetCloseEnemyToKnight(_unitsTransform);
+               return _targetTransform;
+           case 3:
+               _targetTransform = _targetSet.GetCloseKnightToEnemy(_unitsTransform);
+               return _targetTransform;
+           default:
+               return _unitsTransform;
+       }
    }
-
-   public void Move()
+   
+   public void Move(Transform _target)
    {
-       Vector3 direction = (_target.position - _units.position).normalized;
-       _units.position += direction * _speed * Time.deltaTime;
+       if (_target == null || _unitsTransform == null)
+       {
+           return; 
+       }
+       Vector3 direction = (_target.position - _unitsTransform.position).normalized;
+       _unitsTransform.position += direction * _speed * Time.deltaTime;
    }
 }

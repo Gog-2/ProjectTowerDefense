@@ -1494,6 +1494,7 @@ GameObject:
   - component: {fileID: 627116748}
   - component: {fileID: 627116747}
   - component: {fileID: 627116749}
+  - component: {fileID: 627116750}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1672,6 +1673,21 @@ MonoBehaviour:
   _timer: {fileID: 1750591416}
   _anim: {fileID: 1194575169}
   _stats: {fileID: 627116748}
+--- !u!114 &627116750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627116742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1602373f15c03d546a58b05bc27a0ea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _listKnight: []
+  _listEnemy: []
+  _baseTransform: {fileID: 444207874}
 --- !u!1 &630582049
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,23 +1,21 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class TargetSet : MonoBehaviour
 {
     [SerializeField] private List<Transform> _listKnight = new List<Transform>();
     [SerializeField] private List<Transform> _listEnemy = new List<Transform>();
+    [SerializeField] private Transform _baseTransform;
 
     private void Update()
     {
-        // Очищаем и заново заполняем списки, чтобы учитывать новых/уничтоженных персонажей
         _listEnemy.Clear();
         GameObject[] enemyObjects = GameObject.FindGameObjectsWithTag("Ennemy");
         foreach (GameObject enemy in enemyObjects)
         {
             _listEnemy.Add(enemy.transform);
         }
-        
         _listKnight.Clear();
         GameObject[] knightObjects = GameObject.FindGameObjectsWithTag("Knight");
         foreach (GameObject knight in knightObjects)
@@ -26,9 +24,9 @@ public class TargetSet : MonoBehaviour
         }
     }
 
-    public Vector3 GetCloseEnemyToKnight(Transform Knight)
+    public Transform GetCloseEnemyToKnight(Transform Knight)
     {
-        if (_listEnemy.Count > 0) return Knight.position;
+        if (_listEnemy.Count > 0) return Knight.transform;
         Transform min = _listEnemy[0];
         float minDistance = Vector3.Distance(Knight.position, min.position);
         foreach (Transform transform1 in _listEnemy)
@@ -39,11 +37,11 @@ public class TargetSet : MonoBehaviour
                 min = transform1;
             }
         }
-        return min.position;
+        return min.transform;
     }
-    public Vector3 GetCloseKnightToEnemy(Transform Enemy)
+    public Transform GetCloseKnightToEnemy(Transform Enemy)
     {
-        if (_listKnight.Count > 0) return Enemy.position;
+        if (_listKnight.Count >= 0) return _baseTransform;
         Transform min = _listKnight[0];
         float minDistance = Vector3.Distance(Enemy.position, min.position);
         foreach (Transform transform1 in _listKnight)
@@ -54,6 +52,6 @@ public class TargetSet : MonoBehaviour
                 min = transform1;
             }
         }
-        return min.position;
+        return min.transform;
     }
 }
