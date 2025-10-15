@@ -339,7 +339,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -6.661499
+        value: 1.338501
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -349,8 +349,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 1
         value: -2.142
-        inSlope: 0
-        outSlope: 0
+        inSlope: -7.407356
+        outSlope: -7.407356
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -423,7 +423,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.018959045
+        value: 1.300003
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -433,8 +433,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 1
         value: -4
-        inSlope: -4.726697
-        outSlope: -4.726697
+        inSlope: -5.703706
+        outSlope: -5.703706
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -1149,7 +1149,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -6.661499
+        value: 1.338501
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1159,8 +1159,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 1
         value: -2.142
-        inSlope: 0
-        outSlope: 0
+        inSlope: -7.407356
+        outSlope: -7.407356
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -1233,7 +1233,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.018959045
+        value: 1.300003
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1243,8 +1243,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 1
         value: -4
-        inSlope: -4.726697
-        outSlope: -4.726697
+        inSlope: -5.703706
+        outSlope: -5.703706
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -2832,42 +2832,6 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: leftHand
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: leftHand
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: leftHand
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
     path: body
     classID: 224
     script: {fileID: 0}
@@ -2929,6 +2893,42 @@ AnimationClip:
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
     path: Head
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: leftHand
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: leftHand
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: leftHand
     classID: 224
     script: {fileID: 0}
     flags: 0

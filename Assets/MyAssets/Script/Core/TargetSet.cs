@@ -7,51 +7,46 @@ public class TargetSet : MonoBehaviour
     [SerializeField] private List<Transform> _listKnight = new List<Transform>();
     [SerializeField] private List<Transform> _listEnemy = new List<Transform>();
     [SerializeField] private Transform _baseTransform;
-
-    private void Update()
-    {
-        _listEnemy.Clear();
-        GameObject[] enemyObjects = GameObject.FindGameObjectsWithTag("Ennemy");
-        foreach (GameObject enemy in enemyObjects)
-        {
-            _listEnemy.Add(enemy.transform);
-        }
-        _listKnight.Clear();
-        GameObject[] knightObjects = GameObject.FindGameObjectsWithTag("Knight");
-        foreach (GameObject knight in knightObjects)
-        {
-            _listKnight.Add(knight.transform);
-        }
-    }
-
+    public void RegisterKnight(Transform knight) => _listKnight.Add(knight);
+    public void UnregisterKnight(Transform knight) => _listKnight.Remove(knight);
+    public void RegisterEnemy(Transform enemy) => _listEnemy.Add(enemy);
+    public void UnregisterEnemy(Transform enemy) => _listEnemy.Remove(enemy);
+    
     public Transform GetCloseEnemyToKnight(Transform Knight)
     {
-        if (_listEnemy.Count > 0) return Knight.transform;
+        if (_listEnemy.Count == 0) return null; 
+
         Transform min = _listEnemy[0];
         float minDistance = Vector3.Distance(Knight.position, min.position);
-        foreach (Transform transform1 in _listEnemy)
+        for (int i = 1; i < _listEnemy.Count; i++)
         {
-            float distance = Vector3.Distance(Knight.position, transform1.position);
+            Transform currentEnemy = _listEnemy[i];
+            float distance = Vector3.Distance(Knight.position, currentEnemy.position);
+        
             if (distance < minDistance)
             {
-                min = transform1;
+                minDistance = distance;
+                min = currentEnemy;
             }
         }
-        return min.transform;
+        return min;
     }
+
     public Transform GetCloseKnightToEnemy(Transform Enemy)
     {
-        if (_listKnight.Count >= 0) return _baseTransform;
+        if (_listKnight.Count == 0) return _baseTransform; 
         Transform min = _listKnight[0];
         float minDistance = Vector3.Distance(Enemy.position, min.position);
-        foreach (Transform transform1 in _listKnight)
+        for (int i = 1; i < _listKnight.Count; i++)
         {
-            float distance = Vector3.Distance(Enemy.position, transform1.position);
+            Transform currentKnight = _listKnight[i];
+            float distance = Vector3.Distance(Enemy.position, currentKnight.position);
             if (distance < minDistance)
             {
-                min = transform1;
+                minDistance = distance;
+                min = currentKnight;
             }
         }
-        return min.transform;
+        return min;
     }
 }

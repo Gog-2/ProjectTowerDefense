@@ -5,29 +5,37 @@ using System;
 
 public class Knight : MonoBehaviour
 {
+    public delegate void OnEnemyDiedKnight(GameObject deadEnemy);
+    public event OnEnemyDiedKnight KnightDied;
     private StatsAtackers _stastAttackes;
-    public int Health = 1;
+    private TargetSet _targetSet;
+    private MovementService _movementService;
+    private int _health = 1;
+    public float Speed = 2;
     public int HealthVisualMax = 1;
     [SerializeField] private TMP_Text _healthText;
     [SerializeField] private Image _fillHp;
 
-    void Awake()
+    public void Init(int Health,MovementService service)
     {
-        Health = _stastAttackes.HealthKnight;
-        HealthVisualMax = _stastAttackes.HealthKnight;
-        _healthText.text = Convert.ToString(Health);
+        _movementService = service;
+        _healthText.text = Convert.ToString(HealthVisualMax);
+        _health = Health;
+        HealthVisualMax = Health;
+        _movementService.TakeStats(this.transform, Speed);
     }
     public int TakeDamage(int Damage)
     {
-        if (Damage >= Health)
+        if (Damage >= _health)
         {
+            KnightDied(this.gameObject);
             Destroy(gameObject);
-            return Health;
+            return _health;
         }
         else
         {
-            _fillHp.fillAmount = HealthVisualMax / Health;
-            Health -= Damage;
+            _fillHp.fillAmount = HealthVisualMax / _health;
+            _health -= Damage;
             return 99999;
         }
     }

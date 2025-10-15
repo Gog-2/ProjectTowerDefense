@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class MovementService
 {
-   private TargetSet _targetSet = new();
+   private readonly TargetSet _targetSet;
    private Transform _targetTransform;
    private Transform _unitsTransform;
    private float _speed;
+   public MovementService(TargetSet targetSet) 
+   {
+       _targetSet = targetSet;
+   }
    
    public void TakeStats(Transform units, float speed)
    {

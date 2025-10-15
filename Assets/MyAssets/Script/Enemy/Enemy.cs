@@ -17,9 +17,10 @@ public class Enemy : MonoBehaviour
     public float Speed = 2;
     [SerializeField] private float _updateMovement =2f,_updateTarget = 1f;
     private  float _updateTimerMovement, _updateTimerTarget;
-    public void Init(int Health)
+    
+    public void Init(int Health,MovementService service)
     {
-        _movementService = new MovementService();
+        _movementService = service;
         _healthText.text = Convert.ToString(HealthEnemyint);
         HealthEnemyint = Health;
         HealthVisualGot = Health;

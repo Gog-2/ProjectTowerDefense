@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 660a3bcc670d73041b2ac455adf519ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 1
+  Speed: 2
   HealthVisualMax: 1
   _healthText: {fileID: 8154935438026111577}
   _fillHp: {fileID: 4697357940077613981}
@@ -636,10 +636,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1339248662026276932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.279, y: 0.67261314}
+  m_AnchorMax: {x: 0.63000005, y: 0.90000004}
   m_AnchoredPosition: {x: -8.661429, y: 69.51296}
-  m_SizeDelta: {x: 57.9453, y: 54.038}
+  m_SizeDelta: {x: -4.0547028, y: -2.9620056}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6150738209255317245
 CanvasRenderer:

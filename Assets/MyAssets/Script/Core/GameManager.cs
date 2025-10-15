@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
     private int _queueKnight = 0;
+    [SerializeField]private TargetSet _targetSet;
     [SerializeField] private int _knightbuyColdown = 5;
     [Header("Knight UI")]
     [SerializeField] private Image _knightFilldBuy;
@@ -140,8 +141,9 @@ public class GameManager : MonoBehaviour
                 AddNewObject(newObject);
                 break;
             case 2:
+                GameObject newObject2 = Instantiate(_knightPrefab,_knightPos);
                 _knight++;
-                Instantiate(_knightPrefab, _knightPos);
+                _targetSet.RegisterKnight(newObject2.transform);
                 break;
         }
     }
@@ -172,5 +174,22 @@ public class GameManager : MonoBehaviour
                     _earnHowMuch.color = Color.red;
                 else
                     _earnHowMuch.color = Color.green;
+    }
+    private void OnKnightDeathHandler(GameObject knight)
+    {
+        if (knight != null)
+        {
+            Knight knighcomponent = knight.GetComponent<Knight>();
+            if (knighcomponent != null)
+            {
+                knighcomponent.KnightDied -= OnKnightDeathHandler;
+            }
+        }
+        KnightKill(knight.transform);
+    }
+    public void KnightKill(Transform knight)
+    {
+        _targetSet.UnregisterKnight(knight);
+        Destroy(knight);
     }
 }

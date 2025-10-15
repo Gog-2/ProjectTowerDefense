@@ -6,11 +6,11 @@ using UnityEngine;
 public class Wave : MonoBehaviour
 {
     [Header("Prefab")]
-    private List<GameObject> _enemyList = new List<GameObject>();
     [SerializeField] private Enemy _prefabEnemy;
     [Header("Wave info")]
     [SerializeField] private int _wave = 0;
     public int TimerToBeginWaveSecond = 120;
+    public int EnemyInGame = 0;
     [Header("Spawn seting")]
     public int EnemyMuch = 2;
     [SerializeField] private int _spawnColdown = 1;
@@ -20,12 +20,14 @@ public class Wave : MonoBehaviour
     [SerializeField] private TMP_Text _timer;
     [SerializeField] private HeadShackingAttack _anim;
     [SerializeField] private StatsAtackers _stats;
+    [SerializeField]private TargetSet _targetSet;
     private int _minute, _second;
     private float _timerStartWave, _spawnTimer;
     private bool _activeWave = false;
     void Start()
     {
         _timerStartWave = TimerToBeginWaveSecond;
+        UpdateCounter();
     }
     void Update() 
     {
@@ -36,8 +38,7 @@ public class Wave : MonoBehaviour
         else
         {
             _timerStartWave = 0f;
-            int counter = _enemyList.Count;
-            if (EnemyMuch > counter)
+            if (EnemyMuch > EnemyInGame)
             {
                 _anim.ActiveWaveAnim(true);
                 _activeWave = true;
@@ -52,7 +53,7 @@ public class Wave : MonoBehaviour
         _minute = Mathf.FloorToInt(_timerStartWave / 60);
         _second = Convert.ToInt32(_timerStartWave % 60);
         _timer.text = $"{_minute:00}:{_second:00}";
-        if (_activeWave && _enemyList.Count == 0)
+        if (_activeWave && EnemyInGame == 0)
         {
             _anim.ActiveWaveAnim(false);
             _activeWave = false;
@@ -60,10 +61,14 @@ public class Wave : MonoBehaviour
     }
     private void SpawnEnemy()
     {
+        if (_targetSet == null || _prefabEnemy == null) return;
+        MovementService newMovementService = new MovementService(_targetSet);
         Enemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
-        newObject.Init(_stats.HealthEnemy);
+        newObject.Init(_stats.HealthEnemy, newMovementService);
         newObject.EnemyDied += OnEnemyDeathHandler;
-        AddInList(newObject.gameObject);
+        _targetSet.RegisterEnemy(newObject.transform);
+        EnemyInGame++;
+        UpdateCounter();
     }
     private void OnEnemyDeathHandler(GameObject enemy)
     {
@@ -75,20 +80,15 @@ public class Wave : MonoBehaviour
                 enemyComponent.EnemyDied -= OnEnemyDeathHandler;
             }
         }
-        KillEnemy(enemy); 
-    }
-    public void AddInList(GameObject other)
-    {
-        _enemyList.Add(other);
-        UpdateCounter();
+        KillEnemy(enemy.transform); 
     }
     public void UpdateCounter()
     {
-        _counter.text = Convert.ToString(_enemyList.Count);
+        _counter.text = Convert.ToString(EnemyInGame);
     }
-    public void KillEnemy(GameObject enemy)
+    public void KillEnemy(Transform enemy)
     {
-        _enemyList.Remove(enemy);
+        _targetSet.UnregisterEnemy(enemy);
         Destroy(enemy);
         UpdateCounter();
     }
