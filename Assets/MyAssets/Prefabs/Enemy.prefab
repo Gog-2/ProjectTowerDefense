@@ -160,10 +160,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1613086663603399074}
   - component: {fileID: 7529561285030160228}
+  - component: {fileID: 7041968518417750004}
   - component: {fileID: 7786024325758974661}
   - component: {fileID: 3022858105604566924}
-  - component: {fileID: 5823826979565062783}
   - component: {fileID: 7213088035790697219}
+  - component: {fileID: 5823826979565062783}
   m_Layer: 5
   m_Name: Enemy
   m_TagString: Ennemy
@@ -204,6 +205,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2678711901754978706}
   m_CullTransparentMesh: 1
+--- !u!50 &7041968518417750004
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2678711901754978706}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!114 &7786024325758974661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,22 +284,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5823826979565062783
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2678711901754978706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d6f9c704c3009f42a970856e6029dbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _healthText: {fileID: 2183115443952231986}
-  _fillHp: {fileID: 7832373469229878355}
-  HealthEnemyint: 1
-  HealthVisualGot: 1
 --- !u!61 &7213088035790697219
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -318,6 +330,25 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 149.96338, y: 197.89563}
   m_EdgeRadius: 0
+--- !u!114 &5823826979565062783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2678711901754978706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d6f9c704c3009f42a970856e6029dbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1613086663603399074}
+  _rb: {fileID: 7041968518417750004}
+  _healthText: {fileID: 2183115443952231986}
+  _fillHp: {fileID: 7832373469229878355}
+  HealthEnemyint: 1
+  HealthVisualGot: 1
+  Damage: 3
 --- !u!1 &4328749680148650533
 GameObject:
   m_ObjectHideFlags: 0

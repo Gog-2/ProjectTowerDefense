@@ -29,7 +29,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
     private int _queueKnight = 0;
-    [SerializeField]private TargetSet _targetSet;
     [SerializeField] private int _knightbuyColdown = 5;
     [Header("Knight UI")]
     [SerializeField] private Image _knightFilldBuy;
@@ -39,11 +38,11 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        for (int i = 0; i <= StatsAtackers.Instance.BaseFarmer; i++)
+        for (int i = 0; i <= StatsAtackers.Instance.BaseFarmerAttribute; i++)
          {   
         CreateNewObject(1);
         }
-        _wheat = StatsAtackers.Instance.StartMoney;
+        _wheat = StatsAtackers.Instance.StartMoneyAttribute;
         _wheatText.text = $"{_wheat}";
         UpdateCoefficient();    
     }
@@ -63,7 +62,7 @@ public class GameManager : MonoBehaviour
         _farmColdownFilldPlant.fillAmount = _timerFarmAndPaid / _farmColdown;
         if (_timerFarmAndPaid >= _farmColdown)
         {
-            _wheat += Convert.ToInt32(_farmer * StatsAtackers.Instance.Multiplier);
+            _wheat += Convert.ToInt32(_farmer * StatsAtackers.Instance.MultiplierAttribute);
             _wheat -= _knight;
             _wheatText.text = $"{_wheat}";
             if (_wheat <= 0 || _wheat == _knight)
@@ -143,7 +142,6 @@ public class GameManager : MonoBehaviour
             case 2:
                 GameObject newObject2 = Instantiate(_knightPrefab,_knightPos);
                 _knight++;
-                _targetSet.RegisterKnight(newObject2.transform);
                 break;
         }
     }
@@ -169,7 +167,7 @@ public class GameManager : MonoBehaviour
     }
     public void UpdateCoefficient()
     {
-        _earnHowMuch.text = $"{_farmer * StatsAtackers.Instance.Multiplier - _knight} (x{StatsAtackers.Instance.Multiplier})";
+        _earnHowMuch.text = $"{_farmer * StatsAtackers.Instance.MultiplierAttribute - _knight} (x{StatsAtackers.Instance.MultiplierAttribute})";
                 if (_farmer - _knight < 0)
                     _earnHowMuch.color = Color.red;
                 else
@@ -189,7 +187,6 @@ public class GameManager : MonoBehaviour
     }
     public void KnightKill(Transform knight)
     {
-        _targetSet.UnregisterKnight(knight);
         Destroy(knight);
     }
 }

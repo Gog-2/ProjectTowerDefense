@@ -8,7 +8,6 @@ public class Knight : MonoBehaviour
     public delegate void OnEnemyDiedKnight(GameObject deadEnemy);
     public event OnEnemyDiedKnight KnightDied;
     private StatsAtackers _stastAttackes;
-    private TargetSet _targetSet;
     private MovementService _movementService;
     private int _health = 1;
     public float Speed = 2;
@@ -22,7 +21,7 @@ public class Knight : MonoBehaviour
         _healthText.text = Convert.ToString(HealthVisualMax);
         _health = Health;
         HealthVisualMax = Health;
-        _movementService.TakeStats(this.transform, Speed);
+        _movementService.TakeStats(this.transform, Speed,true);
     }
     public int TakeDamage(int Damage)
     {

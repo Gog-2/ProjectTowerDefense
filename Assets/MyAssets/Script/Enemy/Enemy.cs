@@ -6,25 +6,35 @@ using System;
 public class Enemy : MonoBehaviour
 {
     public delegate void OnEnemyDied(GameObject deadEnemy);
-    public event OnEnemyDied EnemyDied;
+
     private MovementService _movementService;
-    private Transform _target;
+    [SerializeField] private RectTransform _rectTransform;
+    private Transform[] _pathPoints;
+    public event OnEnemyDied EnemyDied;
+    private Transform _target; 
+    [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private TMP_Text _healthText;
     [SerializeField] private Image _fillHp;
     public int HealthEnemyint = 1;
     public int HealthVisualGot = 1;
     public int Damage = 3;
-    public float Speed = 2;
-    [SerializeField] private float _updateMovement =2f,_updateTarget = 1f;
-    private  float _updateTimerMovement, _updateTimerTarget;
-    
-    public void Init(int Health,MovementService service)
+    private float _speed = 2;
+    private  float _updateTimerMovement;
+    private int _currentIndex = 0;
+    void Start()
     {
-        _movementService = service;
+        _rectTransform = GetComponent<RectTransform>();
+        _pathPoints = LVLmanager.GetPath();
+        _target = LVLmanager.main.Path[_currentIndex];
+    }
+    public void Init(int Health, float speed)
+    {
+        _movementService = new MovementService();
         _healthText.text = Convert.ToString(HealthEnemyint);
         HealthEnemyint = Health;
         HealthVisualGot = Health;
-        _movementService.TakeStats(this.transform, Speed);
+        _speed = speed;
+        _movementService.TakeStats(this.transform, _speed,false);
     }
     void OnTriggerEnter(Collider other)
     {
@@ -41,18 +51,23 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private void Update()
+    void Update()
     {
-        _updateTimerMovement += Time.deltaTime;
-        _updateTimerTarget += Time.deltaTime;
-        if (_updateTimerTarget > _updateTarget)
+        if (_rectTransform == null) return;
+        if (_pathPoints == null || _pathPoints.Length == 0) return;
+        if (_currentIndex >= _pathPoints.Length) return;
+        _rectTransform.position = Vector2.MoveTowards(
+            _rectTransform.position, 
+            _pathPoints[_currentIndex].position, 
+            _speed * Time.deltaTime
+        );
+        if (Vector2.Distance(_rectTransform.position, _pathPoints[_currentIndex].position) < 0.1f)
         {
-            _target = _movementService.SetTarget(3);  
+            _currentIndex++;
+            if (_currentIndex >= _pathPoints.Length)
+            {
+                Destroy(gameObject);
+            }
         }
-        if (_updateTimerMovement > _updateMovement)
-        {
-            _movementService.Move(_target);    
-        }
-
     }
 }

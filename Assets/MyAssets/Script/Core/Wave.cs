@@ -20,7 +20,6 @@ public class Wave : MonoBehaviour
     [SerializeField] private TMP_Text _timer;
     [SerializeField] private HeadShackingAttack _anim;
     [SerializeField] private StatsAtackers _stats;
-    [SerializeField]private TargetSet _targetSet;
     private int _minute, _second;
     private float _timerStartWave, _spawnTimer;
     private bool _activeWave = false;
@@ -57,16 +56,15 @@ public class Wave : MonoBehaviour
         {
             _anim.ActiveWaveAnim(false);
             _activeWave = false;
+            _wave++;
         }
     }
     private void SpawnEnemy()
     {
-        if (_targetSet == null || _prefabEnemy == null) return;
-        MovementService newMovementService = new MovementService(_targetSet);
+        if (_prefabEnemy == null) return;
         Enemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
-        newObject.Init(_stats.HealthEnemy, newMovementService);
+        newObject.Init(_stats.HealthEnemyAttribute,_stats.EnemySpeedAttribute);
         newObject.EnemyDied += OnEnemyDeathHandler;
-        _targetSet.RegisterEnemy(newObject.transform);
         EnemyInGame++;
         UpdateCounter();
     }
@@ -88,7 +86,6 @@ public class Wave : MonoBehaviour
     }
     public void KillEnemy(Transform enemy)
     {
-        _targetSet.UnregisterEnemy(enemy);
         Destroy(enemy);
         UpdateCounter();
     }
