@@ -959,7 +959,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1082.5, y: 33.760925}
+  m_AnchoredPosition: {x: -1082.5, y: 33.760986}
   m_SizeDelta: {x: -1888.522, y: -1047.522}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &469423117
@@ -1707,19 +1707,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _difficult: 1
   _healthEnemyEasy: 1
-  _enemySpeedEasy: 1.5
+  _enemySpeedEasy: 20
   _healthKnightEasy: 2
   _baseFarmerEasy: 1
   _startMoneyEasy: 5
   _multiplierEasy: 2
   _healthEnemyMedium: 1
-  _enemySpeedMedium: 1.5
+  _enemySpeedMedium: 30
   _healthKnightMedium: 2
   _baseFarmerMedium: 1
   _startMoneyMedium: 5
   _multiplierMedium: 1.5
   _healthEnemyHard: 1
-  _enemySpeedHard: 1.5
+  _enemySpeedHard: 40
   _healthKnightHard: 2
   _baseFarmerHard: 1
   _startMoneyHard: 5
@@ -1759,9 +1759,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459f934d9347a094aa588b53497a7fd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Main: {fileID: 0}
   Path:
   - {fileID: 63679665}
   - {fileID: 627535937}
+  - {fileID: 1931129375}
 --- !u!1 &627535936
 GameObject:
   m_ObjectHideFlags: 0
