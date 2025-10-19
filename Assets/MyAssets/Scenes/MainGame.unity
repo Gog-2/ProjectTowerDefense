@@ -1688,7 +1688,7 @@ MonoBehaviour:
   _earnHowMuch: {fileID: 1533456142}
   _farmerbuyFilld: {fileID: 2035640317}
   _knight: 0
-  _knightPrefab: {fileID: 161072209540585162, guid: f94048be2f6998d4f8133da770260693, type: 3}
+  _knightPrefab: {fileID: 4692084489871874369, guid: f94048be2f6998d4f8133da770260693, type: 3}
   _knightPos: {fileID: 648095319}
   _knightPrice: 5
   _knightbuyColdown: 5
@@ -1707,19 +1707,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _difficult: 1
   _healthEnemyEasy: 1
-  _enemySpeedEasy: 20
+  _enemySpeedEasy: 40
   _healthKnightEasy: 2
   _baseFarmerEasy: 1
   _startMoneyEasy: 5
   _multiplierEasy: 2
   _healthEnemyMedium: 1
-  _enemySpeedMedium: 30
+  _enemySpeedMedium: 60
   _healthKnightMedium: 2
   _baseFarmerMedium: 1
   _startMoneyMedium: 5
   _multiplierMedium: 1.5
   _healthEnemyHard: 1
-  _enemySpeedHard: 40
+  _enemySpeedHard: 70
   _healthKnightHard: 2
   _baseFarmerHard: 1
   _startMoneyHard: 5
@@ -1747,6 +1747,7 @@ MonoBehaviour:
   _timer: {fileID: 1750591416}
   _anim: {fileID: 1194575169}
   _stats: {fileID: 627116748}
+  gameManager: {fileID: 627116747}
 --- !u!114 &627116750
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20,9 +20,10 @@ public class Wave : MonoBehaviour
     [SerializeField] private TMP_Text _timer;
     [SerializeField] private HeadShackingAttack _anim;
     [SerializeField] private StatsAtackers _stats;
+    public GameManager gameManager;
     private int _minute, _second;
     private float _timerStartWave, _spawnTimer;
-    private bool _activeWave = false;
+    private bool _activeWave = false, _canSpawn = true;
     void Start()
     {
         _timerStartWave = TimerToBeginWaveSecond;
@@ -37,7 +38,7 @@ public class Wave : MonoBehaviour
         else
         {
             _timerStartWave = 0f;
-            if (EnemyMuch > EnemyInGame)
+            if (EnemyMuch > EnemyInGame && _canSpawn)
             {
                 _anim.ActiveWaveAnim(true);
                 _activeWave = true;
@@ -48,14 +49,19 @@ public class Wave : MonoBehaviour
                     _spawnTimer = 0;
                 }
             }
+            else
+            {
+                _canSpawn = false;
+            }
         }
         _minute = Mathf.FloorToInt(_timerStartWave / 60);
         _second = Convert.ToInt32(_timerStartWave % 60);
         _timer.text = $"{_minute:00}:{_second:00}";
-        if (_activeWave && EnemyInGame == 0)
+        if (_activeWave && EnemyInGame == 0 && _canSpawn == false)
         {
             _anim.ActiveWaveAnim(false);
             _activeWave = false;
+            _timerStartWave = TimerToBeginWaveSecond;
             _wave++;
         }
     }
@@ -63,6 +69,7 @@ public class Wave : MonoBehaviour
     {
         if (_prefabEnemy == null) return;
         Enemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
+        newObject.ParentManager = gameManager;
         newObject.Init(_stats.HealthEnemyAttribute,_stats.EnemySpeedAttribute);
         newObject.EnemyDied += OnEnemyDeathHandler;
         EnemyInGame++;
@@ -86,7 +93,7 @@ public class Wave : MonoBehaviour
     }
     public void KillEnemy(Transform enemy)
     {
-        Destroy(enemy);
+        EnemyInGame--;
         UpdateCounter();
     }
 }

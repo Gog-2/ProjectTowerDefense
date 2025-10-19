@@ -6,10 +6,9 @@ using System;
 public class Enemy : MonoBehaviour
 {
     public delegate void OnEnemyDied(GameObject deadEnemy);
-
-    private MovementService _movementService;
     [SerializeField] private RectTransform _rectTransform;
     private Transform[] _pathPoints;
+    [HideInInspector] public GameManager ParentManager;
     public event OnEnemyDied EnemyDied;
     private Transform _target; 
     [SerializeField] private Rigidbody2D _rb;
@@ -29,12 +28,10 @@ public class Enemy : MonoBehaviour
     }
     public void Init(int Health, float speed)
     {
-        _movementService = new MovementService();
         _healthText.text = Convert.ToString(HealthEnemyint);
         HealthEnemyint = Health;
         HealthVisualGot = Health;
         _speed = speed;
-        _movementService.TakeStats(this.transform, _speed,false);
     }
     void OnTriggerEnter(Collider other)
     {
@@ -46,7 +43,8 @@ public class Enemy : MonoBehaviour
             _fillHp.fillAmount = HealthVisualGot / HealthEnemyint;
             if (HealthEnemyint <= 0)
             {
-                EnemyDied(this.gameObject); 
+                EnemyDied(this.gameObject);
+                Destroy(this.gameObject);
             }
         }
     }
@@ -66,7 +64,9 @@ public class Enemy : MonoBehaviour
             _currentIndex++;
             if (_currentIndex >= _pathPoints.Length)
             {
-                Destroy(gameObject);
+                ParentManager.KillFarmers(Damage);
+                EnemyDied(this.gameObject); 
+                Destroy(this.gameObject);
             }
         }
     }

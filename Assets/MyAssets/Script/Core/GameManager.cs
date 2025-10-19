@@ -6,6 +6,7 @@ using System;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
     [Header("Wheat (1)")]
     private int _wheat = 0;
     private List<GameObject> _listFarmers = new List<GameObject>();
@@ -25,7 +26,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Image _farmerbuyFilld;
     [Header("Knight (2)")]
     [SerializeField] private int _knight = 0;
-    [SerializeField] private GameObject _knightPrefab;
+    [SerializeField] private Knight _knightPrefab;
     [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
     private int _queueKnight = 0;
@@ -140,7 +141,8 @@ public class GameManager : MonoBehaviour
                 AddNewObject(newObject);
                 break;
             case 2:
-                GameObject newObject2 = Instantiate(_knightPrefab,_knightPos);
+                Knight newObject2 = Instantiate(_knightPrefab,_knightPos);
+                newObject2.Init(StatsAtackers.Instance.HealthKnightAttribute);
                 _knight++;
                 break;
         }
