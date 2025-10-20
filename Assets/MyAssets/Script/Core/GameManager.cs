@@ -88,6 +88,7 @@ public class GameManager : MonoBehaviour
                     if (_queueFarm == 0) _timerColdownFarm = 0f;
                     _wheat -= _farmerPrice;
                     _queueFarm++;
+                    _wheatText.text = $"{_wheat}";
                 }
                 return;
             case 2:
@@ -97,6 +98,7 @@ public class GameManager : MonoBehaviour
                     if (_queueKnight == 0) _timerColdownKnight = 0f;
                     _wheat -= _knightPrice;
                     _queueKnight++;
+                    _wheatText.text = $"{_wheat}";
                 }
                 return;
         }
@@ -174,21 +176,5 @@ public class GameManager : MonoBehaviour
                     _earnHowMuch.color = Color.red;
                 else
                     _earnHowMuch.color = Color.green;
-    }
-    private void OnKnightDeathHandler(GameObject knight)
-    {
-        if (knight != null)
-        {
-            Knight knighcomponent = knight.GetComponent<Knight>();
-            if (knighcomponent != null)
-            {
-                knighcomponent.KnightDied -= OnKnightDeathHandler;
-            }
-        }
-        KnightKill(knight.transform);
-    }
-    public void KnightKill(Transform knight)
-    {
-        Destroy(knight);
     }
 }

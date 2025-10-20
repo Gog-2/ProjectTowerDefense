@@ -5,34 +5,51 @@ using System;
 
 public class Knight : MonoBehaviour
 {
-    public delegate void OnEnemyDiedKnight(GameObject deadEnemy);
-    public event OnEnemyDiedKnight KnightDied;
+    [SerializeField] private Rigidbody2D _rb;
+    [SerializeField] private Transform _transform;
+    private Transform[] _pathPoints;
+    private Transform _target; 
     private StatsAtackers _stastAttackes;
-    private int _health = 1;
-    public float Speed = 2;
+    [SerializeField]private int _health = 2;
     public int HealthVisualMax = 1;
-    [SerializeField] private TMP_Text _healthText;
-    [SerializeField] private Image _fillHp;
+    private int _currentIndex = 0;
+    void Start()
+    {
+        _pathPoints = LVLmanager.GetPath();
+        _target = LVLmanager.main.Path[_currentIndex];
+        _currentIndex = LVLmanager.main.Path.Length - 1;
+    }
 
     public void Init(int Health)
     {
         _health = Health;
         HealthVisualMax = Health;
-        _healthText.text = Convert.ToString(HealthVisualMax);
     }
-    public int TakeDamage(int Damage)
+    public int TakeDamage(int damageFromEnemy)
     {
-        if (Damage >= _health)
+        int damageBeforeDeath = _health;
+        if (damageFromEnemy >= _health)
         {
-            KnightDied(this.gameObject);
             Destroy(gameObject);
-            return _health;
+            return damageBeforeDeath;
         }
-        else
+        _health -= damageFromEnemy;
+        return damageFromEnemy;
+    }
+    void Update()
+    {
+        if (_transform == null) return;
+        if (_pathPoints == null || _pathPoints.Length == 0) return;
+        if (_currentIndex >= _pathPoints.Length) return;
+        _transform.position = Vector2.MoveTowards(
+            _transform.position, 
+            _pathPoints[_currentIndex].position, 
+            20 * Time.deltaTime
+        );
+        if (Vector2.Distance(_transform.position, _pathPoints[_currentIndex].position) < 0.1f)
         {
-            _fillHp.fillAmount = HealthVisualMax / _health;
-            _health -= Damage;
-            return 999999999;
+            _currentIndex--;
+
         }
     }
 }

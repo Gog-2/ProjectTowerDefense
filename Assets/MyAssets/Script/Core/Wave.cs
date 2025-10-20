@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using System.Collections;
 
 public class Wave : MonoBehaviour
 {
@@ -38,20 +39,12 @@ public class Wave : MonoBehaviour
         else
         {
             _timerStartWave = 0f;
-            if (EnemyMuch > EnemyInGame && _canSpawn)
-            {
-                _anim.ActiveWaveAnim(true);
-                _activeWave = true;
-                _spawnTimer += Time.deltaTime;
-                if (_spawnTimer >= _spawnColdown)
-                {
-                    SpawnEnemy();
-                    _spawnTimer = 0;
-                }
-            }
-            else
+            if (_canSpawn)
             {
                 _canSpawn = false;
+                _anim.ActiveWaveAnim(true);
+                _activeWave = true;
+                StartCoroutine(ContinuousSpawnWithCooldown());
             }
         }
         _minute = Mathf.FloorToInt(_timerStartWave / 60);
@@ -62,6 +55,8 @@ public class Wave : MonoBehaviour
             _anim.ActiveWaveAnim(false);
             _activeWave = false;
             _timerStartWave = TimerToBeginWaveSecond;
+            EnemyMuch += 2;
+            _canSpawn = true;
             _wave++;
         }
     }
@@ -95,5 +90,14 @@ public class Wave : MonoBehaviour
     {
         EnemyInGame--;
         UpdateCounter();
+    }
+
+    private IEnumerator ContinuousSpawnWithCooldown()
+    {
+        for (int i = 0; i < EnemyMuch; i++)
+        {
+            SpawnEnemy();
+            yield return new WaitForSeconds(_spawnColdown);
+        }
     }
 }

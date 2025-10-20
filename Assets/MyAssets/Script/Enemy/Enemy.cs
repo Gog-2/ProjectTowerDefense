@@ -16,7 +16,6 @@ public class Enemy : MonoBehaviour
     public int HealthVisualGot = 1;
     public int Damage = 3;
     [SerializeField]private float _speed = 2;
-    private  float _updateTimerMovement;
     private int _currentIndex = 0;
     void Start()
     {
@@ -29,12 +28,10 @@ public class Enemy : MonoBehaviour
         HealthVisualGot = Health;
         _speed = speed;
     }
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        print("Collided");
         if (other.CompareTag("Knight"))
         {
-            print("Colider Work TAG");
             Knight HpKnight = other.GetComponent<Knight>();
             HealthEnemyint -= HpKnight.TakeDamage(HealthEnemyint);
             if (HealthEnemyint <= 0)
