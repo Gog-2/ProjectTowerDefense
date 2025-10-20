@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2859263755677317120}
   - component: {fileID: 4598348977020230474}
   - component: {fileID: 5098949581543649473}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 6590493467383641379}
   - component: {fileID: 3149234567858512585}
   - component: {fileID: 1845648316036245344}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: leftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165,7 +165,7 @@ GameObject:
   - component: {fileID: 3022858105604566924}
   - component: {fileID: 7213088035790697219}
   - component: {fileID: 5823826979565062783}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Enemy
   m_TagString: Ennemy
   m_Icon: {fileID: 0}
@@ -230,7 +230,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!114 &7786024325758974661
 MonoBehaviour:
@@ -343,6 +343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rectTransform: {fileID: 1613086663603399074}
+  ParentManager: {fileID: 0}
   _rb: {fileID: 7041968518417750004}
   _healthText: {fileID: 2183115443952231986}
   _fillHp: {fileID: 7832373469229878355}
@@ -360,7 +361,7 @@ GameObject:
   - component: {fileID: 6924443086099168182}
   - component: {fileID: 294481535676292720}
   - component: {fileID: 6511073733400887270}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -435,7 +436,7 @@ GameObject:
   - component: {fileID: 6175728570181916288}
   - component: {fileID: 5634402696523762102}
   - component: {fileID: 2183115443952231986}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Number
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -571,7 +572,7 @@ GameObject:
   - component: {fileID: 4576842100698603331}
   - component: {fileID: 748898919938856173}
   - component: {fileID: 1267263739655268254}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Ennemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646,7 +647,7 @@ GameObject:
   - component: {fileID: 779763379280011265}
   - component: {fileID: 4805668362183891202}
   - component: {fileID: 7832373469229878355}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Damage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -722,7 +723,7 @@ GameObject:
   - component: {fileID: 6478885796405007476}
   - component: {fileID: 3725767584917831312}
   - component: {fileID: 8236549186353322769}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: leftHand (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

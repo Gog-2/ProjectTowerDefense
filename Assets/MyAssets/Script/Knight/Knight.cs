@@ -32,7 +32,7 @@ public class Knight : MonoBehaviour
         {
             _fillHp.fillAmount = HealthVisualMax / _health;
             _health -= Damage;
-            return 99999;
+            return 999999999;
         }
     }
 }

@@ -85,7 +85,7 @@ public class GameManager : MonoBehaviour
                 if (_farmerPrice <= _wheat)
                 {
                     Debug.Log($"Transaction farmer succeed: {_wheat} - {_farmerPrice} = {_wheat - _farmerPrice}");
-                    _timerColdownFarm = 0f;
+                    if (_queueFarm == 0) _timerColdownFarm = 0f;
                     _wheat -= _farmerPrice;
                     _queueFarm++;
                 }
@@ -94,7 +94,7 @@ public class GameManager : MonoBehaviour
                 if (_knightPrice <= _wheat)
                 {
                     Debug.Log($"Transaction knight succeed: {_wheat} - {_knightPrice} = {_wheat - _knightPrice}");
-                    _timerColdownKnight = 0f;
+                    if (_queueKnight == 0) _timerColdownKnight = 0f;
                     _wheat -= _knightPrice;
                     _queueKnight++;
                 }
