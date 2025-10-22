@@ -13,6 +13,7 @@ public class Knight : MonoBehaviour
     [SerializeField]private int _health = 2;
     public int HealthVisualMax = 1;
     private int _currentIndex = 0;
+    public event Action KnightDied;
     void Start()
     {
         _pathPoints = LVLmanager.GetPath();
@@ -30,6 +31,7 @@ public class Knight : MonoBehaviour
         int damageBeforeDeath = _health;
         if (damageFromEnemy >= _health)
         {
+            KnightDied();
             Destroy(gameObject);
             return damageBeforeDeath;
         }

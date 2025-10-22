@@ -6,7 +6,7 @@ using System;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance { get; private set; }
+    [SerializeField] private Wave _wave;
     [Header("Wheat (1)")]
     private int _wheat = 0;
     private List<GameObject> _listFarmers = new List<GameObject>();
@@ -141,11 +141,14 @@ public class GameManager : MonoBehaviour
                 GameObject newObject = Instantiate(_farmerPrefab, random, Quaternion.identity, _farmerPos);
                 _farmer++;
                 AddNewObject(newObject);
+                UpdateCoefficient();
                 break;
             case 2:
                 Knight newObject2 = Instantiate(_knightPrefab,_knightPos);
                 newObject2.Init(StatsAtackers.Instance.HealthKnightAttribute);
+                newObject2.KnightDied += OnKnightDeathHandler;
                 _knight++;
+                UpdateCoefficient();
                 break;
         }
     }
@@ -158,7 +161,7 @@ public class GameManager : MonoBehaviour
     {
         if (_farmer <= Damage)
         {
-            Debug.Log("GameOver");
+            _wave.DeadSceeen();
         }
         else
         {
@@ -172,9 +175,20 @@ public class GameManager : MonoBehaviour
     public void UpdateCoefficient()
     {
         _earnHowMuch.text = $"{_farmer * StatsAtackers.Instance.MultiplierAttribute - _knight} (x{StatsAtackers.Instance.MultiplierAttribute})";
-                if (_farmer - _knight < 0)
+                if (_farmer * StatsAtackers.Instance.MultiplierAttribute - _knight < 0)
                     _earnHowMuch.color = Color.red;
                 else
                     _earnHowMuch.color = Color.green;
+    }
+
+    public void KillKnight(int amount)
+    {
+        _knight-= amount;
+    }
+
+    private void OnKnightDeathHandler()
+    {
+        _knight--;
+        UpdateCoefficient();
     }
 }

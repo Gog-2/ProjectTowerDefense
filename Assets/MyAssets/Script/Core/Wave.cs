@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class Wave : MonoBehaviour
 {
@@ -21,6 +22,11 @@ public class Wave : MonoBehaviour
     [SerializeField] private TMP_Text _timer;
     [SerializeField] private HeadShackingAttack _anim;
     [SerializeField] private StatsAtackers _stats;
+    [SerializeField] private TMP_Text _iwave;
+    [SerializeField] private TMP_Text _iwaveEnd;
+    [SerializeField] private TMP_Text _waveDeadScreen;
+    [SerializeField] private Image _deadScreen;
+    [SerializeField] private GameObject _gameOverScreen;
     public GameManager gameManager;
     private int _minute, _second;
     private float _timerStartWave, _spawnTimer;
@@ -28,6 +34,7 @@ public class Wave : MonoBehaviour
     void Start()
     {
         _timerStartWave = TimerToBeginWaveSecond;
+        _iwave.text = $"Wave: {_wave}";
         UpdateCounter();
     }
     void Update() 
@@ -54,10 +61,12 @@ public class Wave : MonoBehaviour
         {
             _anim.ActiveWaveAnim(false);
             _activeWave = false;
+            _timerStartWave += 5;
             _timerStartWave = TimerToBeginWaveSecond;
             EnemyMuch += 2;
             _canSpawn = true;
             _wave++;
+            _iwave.text = $"Wave: {_wave}";
         }
     }
     private void SpawnEnemy()
@@ -98,6 +107,23 @@ public class Wave : MonoBehaviour
         {
             SpawnEnemy();
             yield return new WaitForSeconds(_spawnColdown);
+        }
+    }
+
+    public void DeadSceeen()
+    {
+        _gameOverScreen.SetActive(true);
+        StartCoroutine(ContinuoDeadScreen());
+    }
+    private IEnumerator ContinuoDeadScreen()
+    {
+        {
+            for (float i = 0; i <= 0.5; i += Time.deltaTime) {
+                _deadScreen.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+            _iwaveEnd.text = $"Wave: {_wave}"; 
+            Time.timeScale = 0;
         }
     }
 }
