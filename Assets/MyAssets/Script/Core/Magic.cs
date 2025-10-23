@@ -4,6 +4,7 @@ using UnityEngine.Serialization;
 
 public class Magic : MonoBehaviour
 {
+    [SerializeField]private GameManager _gameManager;
     [Header("Сurrency")] 
     [SerializeField] private int _magic = 0;
     [SerializeField]private TMP_Text _magicText;
@@ -40,30 +41,42 @@ public class Magic : MonoBehaviour
     private void FarmerBoost()
     {
         if (_magic < _priceBoostFarm) return;
-        if (GameManager.Instance.FarmerBuyColdown < 0.2f)
+        if (_gameManager.FarmerBuyColdown <= 0.2f)
         {
             _ifarmerboostprice.text = $"Cost: Sold";
             return;
         }
+
+        
+        _magic -= _priceBoostFarm;
         _priceBoostFarm++;
-        _magic -=  _priceBoostFarm;
-        GameManager.Instance.FarmerBuyColdown -= 0.2f;
+        _ifarmerboostprice.text = $"Cost: {_priceBoostFarm}";
+        if (_magicText != null)
+            _magicText.text = _magic.ToString();
+        
+        _gameManager.FarmerBuyColdown -= 0.2f;
     }
 
     private void KnightBoost()
     {
         if (_magic < _priceBoostKnight) return;
-        if (GameManager.Instance.FarmerBuyColdown < 0.2f)
+        if (_gameManager.KnightbuyColdown <= 0.2f)
         {
             _iknightboostprice.text = $"Cost: Sold";
             return;
         }
+        if (_iknightboostprice != null)
+        _magic -= _priceBoostKnight;
         _priceBoostKnight++;
-        _magic -=  _priceBoostKnight;
-        GameManager.Instance.KnightbuyColdown -= 0.2f;  
+        _ifarmerboostprice.text = $"Cost: {_priceBoostKnight}";
+        if (_magicText != null)
+            _magicText.text = _magic.ToString();
+        _gameManager.KnightbuyColdown -= 0.2f;  
     }
     public void Earn(int earn)
     {
         _magic += earn;
+        _magicText.text = $"{_magic}";
     }
+    
 }

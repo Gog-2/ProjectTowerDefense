@@ -6,7 +6,7 @@ using System;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static GameManager Instance { get; private set; }
     [SerializeField] private Magic _magic;
     [SerializeField] private Wave _wave;
     [Header("Wheat (1)")]
@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int _priestPrice = 5;
     [SerializeField] private GameObject _priestPrefab;
     [SerializeField] private Transform _priestPos;
+    [SerializeField] private Transform _priestPosMax;
     [SerializeField] private float _priestColdown = 5;
     private int _queuePriest = 0;
     
@@ -186,7 +187,8 @@ public class GameManager : MonoBehaviour
                 UpdateCoefficient();
                 break;
             case 4:
-                Instantiate(_priestPrefab, _priestPos);
+                Vector2 rando2 = new Vector2(UnityEngine.Random.Range(_priestPos.transform.position.x, _priestPosMax.transform.position.x), UnityEngine.Random.Range(_priestPos.transform.position.y, _priestPosMax.transform.position.y));
+                Instantiate(_priestPrefab, rando2, Quaternion.identity, _priestPos);
                 _priest++;
                 break;
         }

@@ -24,7 +24,6 @@ public class Wave : MonoBehaviour
     [SerializeField] private StatsAtackers _stats;
     [SerializeField] private TMP_Text _iwave;
     [SerializeField] private TMP_Text _iwaveEnd;
-    [SerializeField] private TMP_Text _waveDeadScreen;
     [SerializeField] private Image _deadScreen;
     [SerializeField] private GameObject _gameOverScreen;
     public GameManager gameManager;
