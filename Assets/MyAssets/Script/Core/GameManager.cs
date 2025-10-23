@@ -6,6 +6,8 @@ using System;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance;
+    [SerializeField] private Magic _magic;
     [SerializeField] private Wave _wave;
     [Header("Wheat (1)")]
     private int _wheat = 0;
@@ -16,7 +18,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform _farmerPos;
     [SerializeField] private Transform _farmerPosMax;
     private int _queueFarm = 0;
-    [SerializeField] private int _farmerBuyColdown = 5;
+    public float FarmerBuyColdown { get; set; }
     [SerializeField] private int _farmColdown = 5;
     [Header("Wheat UI")]
     [SerializeField] private Image _farmColdownFilld;
@@ -30,12 +32,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
     private int _queueKnight = 0;
-    [SerializeField] private int _knightbuyColdown = 5;
+    public float KnightbuyColdown { get; set; }
     [Header("Knight UI")]
     [SerializeField] private Image _knightFilldBuy;
+    [Header("Priest (4)")]
+    [SerializeField] private Image _ipriestFilldBuy;
+    [SerializeField] private int _priest = 0;
+    [SerializeField] private int _priestPrice = 5;
+    [SerializeField] private GameObject _priestPrefab;
+    [SerializeField] private Transform _priestPos;
+    [SerializeField] private float _priestColdown = 5;
+    private int _queuePriest = 0;
     
-    
-    private float _timerGame = 0f, _timerFarmAndPaid = 0f, _timerColdownFarm = 0f, _timerColdownKnight = 0f;
+    private float _timerGame = 0f, _timerFarmAndPaid = 0f, _timerColdownFarm = 0f, _timerColdownKnight = 0f, _timerColdownPriest = 0;
 
     void Start()
     {
@@ -45,7 +54,9 @@ public class GameManager : MonoBehaviour
         }
         _wheat = StatsAtackers.Instance.StartMoneyAttribute;
         _wheatText.text = $"{_wheat}";
-        UpdateCoefficient();    
+        UpdateCoefficient();
+        KnightbuyColdown = 5f;
+        FarmerBuyColdown = 5f;
     }
 
     public void Update()
@@ -64,6 +75,7 @@ public class GameManager : MonoBehaviour
         if (_timerFarmAndPaid >= _farmColdown)
         {
             _wheat += Convert.ToInt32(_farmer * StatsAtackers.Instance.MultiplierAttribute);
+            MagicGiveMoney();
             _wheat -= _knight;
             _wheatText.text = $"{_wheat}";
             if (_wheat <= 0 || _wheat == _knight)
@@ -101,6 +113,16 @@ public class GameManager : MonoBehaviour
                     _wheatText.text = $"{_wheat}";
                 }
                 return;
+            case 4:
+                if (_priestPrice <= _wheat)
+                {
+                    Debug.Log($"Transaction prient succeed: {_wheat} - {_priestPrice} = {_wheat - _priestPrice}");
+                    if (_queuePriest == 0) _timerColdownPriest = 0f;
+                    _wheat -= _priestPrice;
+                    _queuePriest++;
+                    _wheatText.text = $"{_wheat}";
+                }
+                return;
         }
     }
 
@@ -109,8 +131,8 @@ public class GameManager : MonoBehaviour
         if (_queueKnight >= 1)
         {
             _timerColdownKnight += Time.deltaTime;
-            _knightFilldBuy.fillAmount = _timerColdownKnight / _knightbuyColdown;
-            if (_timerColdownKnight >= _knightbuyColdown)
+            _knightFilldBuy.fillAmount = _timerColdownKnight / KnightbuyColdown;
+            if (_timerColdownKnight >= KnightbuyColdown)
             {
                 UpdateCoefficient();
                 CreateNewObject(2);
@@ -122,14 +144,27 @@ public class GameManager : MonoBehaviour
         if (_queueFarm >= 1)
         {
             _timerColdownFarm += Time.deltaTime;
-            _farmerbuyFilld.fillAmount = _timerColdownFarm / _farmerBuyColdown;
-            if (_timerColdownFarm >= _farmerBuyColdown)
+            _farmerbuyFilld.fillAmount = _timerColdownFarm / FarmerBuyColdown;
+            if (_timerColdownFarm >= FarmerBuyColdown)
             {
                 UpdateCoefficient();
                 CreateNewObject(1);
                 _queueFarm--;
                 _timerColdownFarm = 0f;
             }
+        }
+
+        if (_queuePriest >= 1)
+        {
+            _timerColdownPriest += Time.deltaTime;
+            _ipriestFilldBuy.fillAmount = _timerColdownPriest / _priestColdown;
+            if (_timerColdownPriest >= _priestColdown)
+            {
+                CreateNewObject(4);
+                _queuePriest--;
+                _timerColdownPriest = 0f;
+            }
+            
         }
     }
     public void CreateNewObject(int index)
@@ -149,6 +184,10 @@ public class GameManager : MonoBehaviour
                 newObject2.KnightDied += OnKnightDeathHandler;
                 _knight++;
                 UpdateCoefficient();
+                break;
+            case 4:
+                Instantiate(_priestPrefab, _priestPos);
+                _priest++;
                 break;
         }
     }
@@ -180,15 +219,14 @@ public class GameManager : MonoBehaviour
                 else
                     _earnHowMuch.color = Color.green;
     }
-
-    public void KillKnight(int amount)
-    {
-        _knight-= amount;
-    }
-
     private void OnKnightDeathHandler()
     {
         _knight--;
         UpdateCoefficient();
+    }
+
+    private void MagicGiveMoney()
+    {
+        _magic.Earn(_priest);
     }
 }
