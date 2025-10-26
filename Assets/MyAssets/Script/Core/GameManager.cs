@@ -7,8 +7,10 @@ using System;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    [SerializeField] private AudioSource _audioSource;
     [SerializeField] private Magic _magic;
     [SerializeField] private Wave _wave;
+    [SerializeField] private TMP_Text _timerText;
     [Header("Wheat (1)")]
     private int _wheat = 0;
     private List<GameObject> _listFarmers = new List<GameObject>();
@@ -31,6 +33,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Knight _knightPrefab;
     [SerializeField] private Transform _knightPos;
     [SerializeField] private int _knightPrice = 0;
+    [SerializeField] private List<GameObject> _knightList = new List<GameObject>();
+    [SerializeField] private AudioClip _knightSoundSpawn;
+    [SerializeField] private AudioClip _knightSoundDeath;
     private int _queueKnight = 0;
     public float KnightbuyColdown { get; set; }
     [Header("Knight UI")]
@@ -63,6 +68,7 @@ public class GameManager : MonoBehaviour
     public void Update()
     {
         _timerGame += Time.deltaTime;
+        TimerGame();
         _timerFarmAndPaid += Time.deltaTime;
         Farm();
         Coldown();
@@ -79,12 +85,18 @@ public class GameManager : MonoBehaviour
             MagicGiveMoney();
             _wheat -= _knight;
             _wheatText.text = $"{_wheat}";
-            if (_wheat <= 0 || _wheat == _knight)
+            if (_wheat <= 0 )
             {
                 if (_knight == 1)
-                    _knight--;
+                {
+                    KillKnight(1);
+                    _knight = _knightList.Count;
+                }
                 else
-                    _knight /= _farmer;
+                {
+                    KillKnight(_knight / Math.Abs(_wheat));
+                    _knight = _knightList.Count;
+                }
 
             }
             _timerFarmAndPaid = 0f;
@@ -180,9 +192,11 @@ public class GameManager : MonoBehaviour
                 UpdateCoefficient();
                 break;
             case 2:
+                _audioSource.PlayOneShot(_knightSoundSpawn);
                 Knight newObject2 = Instantiate(_knightPrefab,_knightPos);
                 newObject2.Init(StatsAtackers.Instance.HealthKnightAttribute);
-                newObject2.KnightDied += OnKnightDeathHandler;
+                _knightList.Add(newObject2.gameObject);
+                newObject2.KnightDied += () => OnKnightDeathHandler(newObject2);
                 _knight++;
                 UpdateCoefficient();
                 break;
@@ -221,14 +235,34 @@ public class GameManager : MonoBehaviour
                 else
                     _earnHowMuch.color = Color.green;
     }
-    private void OnKnightDeathHandler()
+    private void OnKnightDeathHandler(Knight deadKnight)
     {
+        _audioSource.PlayOneShot(_knightSoundDeath);
+        _knightList.Remove(deadKnight.gameObject);
         _knight--;
         UpdateCoefficient();
+    }
+
+    private void KillKnight(int Damage)
+    {
+        for (int i = 0; i < Damage; i++)
+        {
+            if (_knightList.Count <= 0) return;
+            Destroy(_knightList[0]);
+            _knightList.RemoveAt(0);
+        }
     }
 
     private void MagicGiveMoney()
     {
         _magic.Earn(_priest);
+    }
+
+    private void TimerGame()
+    {
+        int _minute = Mathf.FloorToInt(_timerGame / 60);
+        int _hour = Mathf.FloorToInt(_timerGame / 3600);
+        int _second = Convert.ToInt32(_timerGame % 60);
+        _timerText.text = $"{_hour:00}:{_minute:00}:{_second:00}";
     }
 }

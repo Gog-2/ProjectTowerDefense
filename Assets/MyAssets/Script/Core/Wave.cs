@@ -7,6 +7,10 @@ using UnityEngine.UI;
 
 public class Wave : MonoBehaviour
 {
+    [Header("Sound Effects")]
+    [SerializeField] private AudioSource _source;
+    [SerializeField]private AudioClip _audioClip;
+    [SerializeField]private AudioClip _deadEnemyClip;
     [Header("Prefab")]
     [SerializeField] private Enemy _prefabEnemy;
     [Header("Wave info")]
@@ -50,6 +54,7 @@ public class Wave : MonoBehaviour
                 _canSpawn = false;
                 _anim.ActiveWaveAnim(true);
                 _activeWave = true;
+                _source.PlayOneShot(_audioClip);
                 StartCoroutine(ContinuousSpawnWithCooldown());
             }
         }
@@ -68,7 +73,7 @@ public class Wave : MonoBehaviour
             _iwave.text = $"Wave: {_wave}";
         }
     }
-    private void SpawnEnemy()
+    public void SpawnEnemy()
     {
         if (_prefabEnemy == null) return;
         Enemy newObject = Instantiate(_prefabEnemy, _spawnPos.transform.position , Quaternion.identity, _spawnPos);
@@ -96,6 +101,7 @@ public class Wave : MonoBehaviour
     }
     public void KillEnemy(Transform enemy)
     {
+        _source.PlayOneShot(_deadEnemyClip);
         EnemyInGame--;
         UpdateCounter();
     }
