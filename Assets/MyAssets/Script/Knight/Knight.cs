@@ -43,7 +43,7 @@ public class Knight : MonoBehaviour
         if (_transform == null) return;
         if (_pathPoints == null || _pathPoints.Length == 0) return;
         if (_currentIndex >= _pathPoints.Length) return;
-        if (_currentIndex < 1) return;
+        if (_currentIndex < 0) return;
         _transform.position = Vector2.MoveTowards(
             _transform.position, 
             _pathPoints[_currentIndex].position, 

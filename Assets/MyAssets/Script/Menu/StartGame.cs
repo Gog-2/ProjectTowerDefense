@@ -8,10 +8,15 @@ public class StartGame : MonoBehaviour
 {
     [SerializeField]private TMP_Dropdown _dropdown;
     [SerializeField]private Image _image;
-
+    [SerializeField]private bool _inGame = false;
     public void ChangeSceneButton(int index)
     {
-        PlayerPrefs.SetInt("Difficult", _dropdown.value + 1);
+        Time.timeScale = 1;
+        if (!_inGame)
+        {
+            PlayerPrefs.SetInt("Difficult", _dropdown.value + 1);
+        }
+
         StartCoroutine(FadeIN(index));
     }
 

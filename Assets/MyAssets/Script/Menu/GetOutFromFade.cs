@@ -18,6 +18,5 @@ public class GetOutFromFade : MonoBehaviour
             yield return null;
         }
         _panel.color = new Color(255, 255, 255, 0);
-        Destroy(_panel.gameObject);
     }
 }

@@ -36,7 +36,7 @@ public class Enemy : MonoBehaviour
             HealthEnemyint -= HpKnight.TakeDamage(HealthEnemyint);
             if (HealthEnemyint <= 0)
             {
-                EnemyDied(this.gameObject);
+                EnemyDied?.Invoke(this.gameObject);
                 Destroy(this.gameObject);
             }
         }
