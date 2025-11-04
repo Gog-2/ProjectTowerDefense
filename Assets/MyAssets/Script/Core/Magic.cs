@@ -60,7 +60,7 @@ public class Magic : MonoBehaviour
     private void KnightBoost()
     {
         if (_magic < _priceBoostKnight) return;
-        if (_gameManager.KnightbuyColdown <= 0.2f)
+        if (_gameManager.KnightbuyColdown <= 1f)
         {
             _iknightboostprice.text = $"Cost: Sold";
             return;
@@ -68,7 +68,7 @@ public class Magic : MonoBehaviour
         if (_iknightboostprice != null)
         _magic -= _priceBoostKnight;
         _priceBoostKnight++;
-        _ifarmerboostprice.text = $"Cost: {_priceBoostKnight}";
+        _iknightboostprice.text = $"Cost: {_priceBoostKnight}";
         if (_magicText != null)
             _magicText.text = _magic.ToString();
         _gameManager.KnightbuyColdown -= 0.2f;  

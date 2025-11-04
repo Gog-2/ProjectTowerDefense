@@ -14,6 +14,7 @@ public class StatsAtackers : MonoBehaviour
     [Header("Difficult setting")]
     [Range(1, 3)]
     [SerializeField] private int _difficult;
+    [SerializeField] private bool _debugScene = false;
     [Header("Easy")]
     [SerializeField] private int _healthEnemyEasy = 1;
     [SerializeField] private float _enemySpeedEasy = 1.5f; 
@@ -37,6 +38,10 @@ public class StatsAtackers : MonoBehaviour
     [SerializeField] private double _multiplierHard = 1;
     void Awake()
     {
+        if (!_debugScene)
+        {
+            _difficult = PlayerPrefs.GetInt("Difficult", 0);
+        }
         Instance = this;
         ApplyDifficulty();
     }

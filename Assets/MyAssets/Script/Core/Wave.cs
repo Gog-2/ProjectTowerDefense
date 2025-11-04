@@ -30,6 +30,7 @@ public class Wave : MonoBehaviour
     [SerializeField] private TMP_Text _iwaveEnd;
     [SerializeField] private Image _deadScreen;
     [SerializeField] private GameObject _gameOverScreen;
+    public bool _deadMode = false;
     public GameManager gameManager;
     private int _minute, _second;
     private float _timerStartWave, _spawnTimer;
@@ -119,6 +120,7 @@ public class Wave : MonoBehaviour
     {
         _gameOverScreen.SetActive(true);
         StartCoroutine(ContinuoDeadScreen());
+        _deadMode = true;
     }
     private IEnumerator ContinuoDeadScreen()
     {
